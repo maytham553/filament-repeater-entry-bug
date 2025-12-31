@@ -17,24 +17,23 @@ class RepeaterBugDemo extends Page
     public function infolist(Infolist $infolist): Infolist
     {
         return $infolist
-            ->state([
-                'family_members' => [
-                    [
-                        'name' => 'John Doe',
-                        'relation' => 'Father',
-                    ],
-                    [
-                        'name' => 'Jane Doe',
-                        'relation' => 'Mother',
-                    ],
-                ],
-            ])
+            ->state([])
             ->schema([
                 Section::make('RepeatableEntry Bug Demo')
                     ->description('This demonstrates the bug where RepeatableEntry with array data shows empty values')
                     ->schema([
                         RepeatableEntry::make('family_members')
                             ->label('Family Members')
+                            ->state([
+                                [
+                                    'name' => 'John Doe',
+                                    'relation' => 'Father',
+                                ],
+                                [
+                                    'name' => 'Jane Doe',
+                                    'relation' => 'Mother',
+                                ],
+                            ])
                             ->schema([
                                 TextEntry::make('name')
                                     ->label('Name'),
