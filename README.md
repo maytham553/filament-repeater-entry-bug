@@ -11,13 +11,18 @@ When using `RepeatableEntry` with array data (not Eloquent models), child Entry 
 1. Clone this repository
 2. Install dependencies: `composer install`
 3. Copy `.env.example` to `.env` and generate key: `php artisan key:generate`
-4. Ensure SQLite is enabled in PHP (or use MySQL/PostgreSQL by updating `.env`)
-5. Create a user: `php artisan make:filament-user` (follow prompts)
-6. Start the server: `php artisan serve`
-7. Navigate to `/admin/repeater-bug-demo` and login
-8. Observe that the "Family Members" repeater shows empty values instead of:
+4. **Database Setup** (choose one):
+   - **SQLite**: Install PHP SQLite extension (`sudo apt-get install php-sqlite3` or similar), then run migrations
+   - **MySQL/PostgreSQL**: Update `.env` with your database credentials, then run migrations
+5. Run migrations: `php artisan migrate`
+6. Create a user: `php artisan make:filament-user` (follow prompts)
+7. Start the server: `php artisan serve`
+8. Navigate to `/admin/repeater-bug-demo` and login
+9. Observe that the "Family Members" repeater shows empty values instead of:
    - Item 1: name = "John Doe", relation = "Father"
    - Item 2: name = "Jane Doe", relation = "Mother"
+
+**Note**: The bug demonstration doesn't require database data - it uses hardcoded array data in the page.
 
 ## Expected Behavior
 
