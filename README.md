@@ -3,7 +3,7 @@ Run the project and Navigate to `/admin/repeater-bug-demo` and login
 ## Environment
 
 - Laravel: 12.44.0
-- Filament: 3.3.45
+- Filament: 4.4.0
 - PHP: 8.2+
 
 ## Code Location

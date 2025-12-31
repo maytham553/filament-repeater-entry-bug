@@ -2,23 +2,24 @@
 
 namespace App\Filament\Pages;
 
+use BackedEnum;
 use Filament\Infolists\Components\RepeatableEntry;
-use Filament\Infolists\Components\Section;
 use Filament\Infolists\Components\TextEntry;
-use Filament\Infolists\Infolist;
 use Filament\Pages\Page;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
 
 class RepeaterBugDemo extends Page
 {
-    protected static ?string $navigationIcon = 'heroicon-o-document-text';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-document-text';
 
-    protected static string $view = 'filament.pages.repeater-bug-demo';
+    protected string $view = 'filament.pages.repeater-bug-demo';
 
-    public function infolist(Infolist $infolist): Infolist
+    public function infolist(Schema $schema): Schema
     {
-        return $infolist
+        return $schema
             ->state([])
-            ->schema([
+            ->components([
                 Section::make('RepeatableEntry Bug Demo')
                     ->description('This demonstrates the bug where RepeatableEntry with array data shows empty values')
                     ->schema([
